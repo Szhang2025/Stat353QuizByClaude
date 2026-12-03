@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STAT 353 &mdash; Problem Bank
-</title>
+<title>STAT 353 &mdash; Problem Bank</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -200,7 +199,7 @@
   </div>
 </div>
 
-<div id="app">F
+<div id="app">
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
@@ -597,8 +596,6 @@ function machineScenario(){
 
   return probs;
 } 
-
-
 
 
 function gen3(){
@@ -1902,6 +1899,16 @@ const REVIEWS = {
 <li>The <strong>five-number summary</strong> consists of the minimum, the first quartile \\(Q_1\\), the median, the third quartile \\(Q_3\\), and the maximum; \\(Q_1\\) is the median of the lower half of the sorted data and \\(Q_3\\) is the median of the upper half.</li>
 <li>A <strong>boxplot</strong> displays the five-number summary; a common rule flags a value as a potential outlier when it lies more than \\(1.5 \\times IQR\\) below \\(Q_1\\) or above \\(Q_3\\).</li>
 <li>Bar charts and pie charts display categorical data, histograms and density plots display the shape of a numeric distribution, and scatterplots display the relationship between two numeric variables.</li>
+</ul>
+<p class="rv-h">Sample correlation</p>
+<ul>
+<li>When each individual in a sample has two numeric measurements, the data are pairs \\((x_1, y_1), (x_2, y_2), \\ldots, (x_n, y_n)\\), and a scatterplot shows how \\(y\\) tends to change as \\(x\\) changes; \\(\\bar{x}\\) and \\(\\bar{y}\\) denote the two sample means, and \\(s_x\\) and \\(s_y\\) denote the two sample standard deviations.</li>
+<li>The <strong>sample covariance</strong> is \\(s_{xy} = \\dfrac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{n-1}\\); it is positive when above-average values of \\(x\\) tend to occur with above-average values of \\(y\\), and negative when they tend to occur with below-average values of \\(y\\), but its size depends on the units of measurement.</li>
+<li>The <strong>sample correlation coefficient</strong> removes the units by dividing the covariance by the two standard deviations: \\[ r = \\frac{s_{xy}}{s_x\\,s_y} = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum (x_i - \\bar{x})^2}\\,\\sqrt{\\sum (y_i - \\bar{y})^2}}. \\]</li>
+<li>The value of \\(r\\) always lies between \\(-1\\) and \\(1\\): the sign gives the direction of the linear relationship, and the closer \\(|r|\\) is to 1, the more closely the points fall along a straight line; \\(r = 1\\) or \\(r = -1\\) happens only when all the points lie exactly on a line, and a value near 0 indicates no linear relationship.</li>
+<li>The correlation \\(r\\) has no units, is the same whichever variable is called \\(x\\), and is not changed by switching the units of either variable (for example, from inches to centimeters); multiplying one variable by a negative number changes only its sign.</li>
+<li>The correlation measures only <em>linear</em> association: a strong curved pattern can have \\(r\\) near 0, a few outliers can change \\(r\\) substantially, and a large \\(|r|\\) does not show that changes in \\(x\\) cause changes in \\(y\\).</li>
+<li>The sample correlation \\(r\\) is the sample counterpart of the correlation \\(\\rho\\) of two random variables (Topic 5); in simple linear regression the least-squares slope is \\(b_1 = r\\,\\dfrac{s_y}{s_x}\\) and \\(R^2 = r^2\\) (Topic 14).</li>
 </ul>`,
   7: `
 <p class="rv-h">Sampling distribution</p>
@@ -1935,7 +1942,7 @@ const REVIEWS = {
 <li>The test statistic is \\(z = \\dfrac{\\hat{p} - p_0}{\\sqrt{p_0(1-p_0)/n}}\\); the standard error uses \\(p_0\\) rather than \\(\\hat{p}\\) because the calculation assumes \\(H_0\\) is true.</li>
 <li>The <strong>p-value</strong> is the probability, computed assuming \\(H_0\\) is true, of obtaining a test statistic at least as extreme as the one observed; for a two-sided test it equals \\(2P(Z > |z|)\\), where \\(Z\\) has a standard normal distribution.</li>
 <li>Compare the p-value with the significance level \\(\\alpha\\) (commonly 0.05): reject \\(H_0\\) when the p-value is at most \\(\\alpha\\), and otherwise fail to reject \\(H_0\\).</li>
-<li>These methods require a random sample that is large enough for the normal approximation to be reasonable, for example at least 10 successes and at least 10 failures.</li>
+<li>These methods require a random sample that is large enough for the normal approximation to be reasonable: for the confidence interval, at least 10 successes and at least 10 failures (\\(x \\ge 10\\) and \\(n-x \\ge 10\\)); for the test, \\(np_0 \\ge 10\\) and \\(n(1-p_0) \\ge 10\\).</li>
 </ul>`,
   9: `
 <p class="rv-h">Estimating the difference</p>
@@ -1950,15 +1957,15 @@ const REVIEWS = {
 <li>The null hypothesis is \\(H_0: p_1 = p_2\\), and the alternative is \\(H_1: p_1 \\ne p_2\\) (two-sided) or \\(p_1 > p_2\\) or \\(p_1 < p_2\\) (one-sided).</li>
 <li>Because \\(H_0\\) says the two proportions share one common value, the test combines both samples into the <strong>pooled proportion</strong> \\(\\hat{p} = \\dfrac{x_1 + x_2}{n_1 + n_2}\\).</li>
 <li>The test statistic is \\(z = \\dfrac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}(1-\\hat{p})\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}\\), and the p-value is found from the standard normal distribution as in the one-sample case.</li>
-<li>Reject \\(H_0\\) when the p-value is at most the significance level \\(\\alpha\\); the methods require independent random samples with at least 10 successes and at least 10 failures in each sample for the normal approximation.</li>
+<li>Reject \\(H_0\\) when the p-value is at most the significance level \\(\\alpha\\); the methods require independent random samples. For the confidence interval, each sample needs at least 10 successes and at least 10 failures; for the test, the pooled expected counts \\(n_1\\hat{p}\\), \\(n_1(1-\\hat{p})\\), \\(n_2\\hat{p}\\), and \\(n_2(1-\\hat{p})\\) should all be at least 10.</li>
 </ul>`,
   10: `
 <p class="rv-h">Setting</p>
 <ul>
-<li>The population standard deviation \\(\\sigma\\) is never assumed to be known; inference about a population mean \\(\\mu\\) always uses the sample mean \\(\\bar{x}\\) and the sample standard deviation \\(s\\) computed from a random sample of size \\(n\\).</li>
+<li>Inference about a population mean \\(\\mu\\) uses the sample mean \\(\\bar{x}\\) and the sample standard deviation \\(s\\) computed from a random sample of size \\(n\\).</li>
 <li>Because \\(s\\) replaces \\(\\sigma\\), the standardized sample mean follows a <strong>t-distribution</strong> with \\(df = n-1\\) degrees of freedom, which has heavier tails than the normal distribution and approaches it as \\(df\\) grows.</li>
 <li>The <strong>standard error</strong> of the sample mean is \\(SE = \\dfrac{s}{\\sqrt{n}}\\), which estimates how much \\(\\bar{x}\\) varies from sample to sample.</li>
-<li>The methods require a random sample from a population that is approximately normal, or a sample size large enough that \\(\\bar{x}\\) is approximately normal.</li>
+<li>The methods require a random sample from a population that is approximately normal, or a sample size of at least 30 (a common rule of thumb), so that \\(\\bar{x}\\) is approximately normal.</li>
 </ul>
 <p class="rv-h">Confidence interval for \\(\\mu\\)</p>
 <ul>
@@ -1974,7 +1981,7 @@ const REVIEWS = {
   11: `
 <p class="rv-h">Setting</p>
 <ul>
-<li>To compare the means \\(\\mu_1\\) and \\(\\mu_2\\) of two populations, we use independent random samples with sizes \\(n_1, n_2\\), means \\(\\bar{x}_1, \\bar{x}_2\\), and standard deviations \\(s_1, s_2\\); the population standard deviations are never assumed to be known or equal.</li>
+<li>To compare the means \\(\\mu_1\\) and \\(\\mu_2\\) of two populations, we use independent random samples with sizes \\(n_1, n_2\\), means \\(\\bar{x}_1, \\bar{x}_2\\), and standard deviations \\(s_1, s_2\\); the two populations are not assumed to have equal spreads, and each should be approximately normal or have a sample size of at least 30.</li>
 <li>The point estimate of \\(\\mu_1 - \\mu_2\\) is the difference of the sample means, \\(\\bar{x}_1 - \\bar{x}_2\\).</li>
 <li>Each sample variance is used separately (the <strong>Welch</strong> approach), so the <strong>standard error</strong> of the difference is \\(SE = \\sqrt{\\dfrac{s_1^2}{n_1} + \\dfrac{s_2^2}{n_2}}\\).</li>
 </ul>
@@ -1987,13 +1994,18 @@ const REVIEWS = {
 <ul>
 <li>A confidence interval for \\(\\mu_1 - \\mu_2\\) has the form \\((\\bar{x}_1 - \\bar{x}_2) \\pm t\\cdot SE\\); if the interval contains 0, the data do not show a significant difference between the two means at that confidence level.</li>
 <li>To test \\(H_0: \\mu_1 = \\mu_2\\) against \\(H_1: \\mu_1 \\ne \\mu_2\\) (or a one-sided alternative), use \\(t = \\dfrac{\\bar{x}_1 - \\bar{x}_2}{SE}\\) with the Welch degrees of freedom.</li>
-<li>Reject \\(H_0\\) when the p-value is at most the significance level \\(\\alpha\\), or equivalently when \\(|t|\\) exceeds the t-critical value.</li>
+<li>The <strong>significance level</strong> \\(\\alpha\\) (commonly 0.05) is the probability of rejecting \\(H_0\\) when it is actually true that we are willing to accept. In the <strong>p-value approach</strong>, reject \\(H_0\\) when the p-value is at most \\(\\alpha\\).</li>
+<li>In the <strong>critical value approach</strong>, the <strong>critical value</strong> \\(t_{\\alpha/2,\\,df}\\) (for a two-sided test) is the point on the t-distribution with \\(df\\) degrees of freedom that cuts off an area of \\(\\alpha/2\\) in the right tail, and the values of \\(t\\) with \\(|t|\\) beyond it form the <strong>rejection region</strong>. Reject \\(H_0\\) when \\(|t| > t_{\\alpha/2,\\,df}\\); for a one-sided test, use \\(t_{\\alpha,\\,df}\\) in the direction of \\(H_1\\). The two approaches always lead to the same decision.</li>
 </ul>`,
   12: `  
 <p class="rv-h">The chi-square statistic</p>
 <ul>
 <li>Chi-square tests compare <strong>observed counts</strong> \\(O\\) with the <strong>expected counts</strong> \\(E\\) that would occur if the null hypothesis were true, using the statistic \\(\\chi^2 = \\displaystyle\\sum \\dfrac{(O-E)^2}{E}\\), summed over all categories or cells.</li>
-<li>The statistic is large when the observed counts differ greatly from the expected counts, so the test is right-tailed: reject \\(H_0\\) when \\(\\chi^2\\) exceeds the chi-square critical value (or when the p-value is at most \\(\\alpha\\)).</li>
+<li>The statistic is large when the observed counts differ greatly from the expected counts, so the test is <strong>right-tailed</strong>: only large values of \\(\\chi^2\\) are evidence against \\(H_0\\).</li>
+<li>The <strong>significance level</strong> \\(\\alpha\\) (commonly 0.05) is the probability of rejecting \\(H_0\\) when it is actually true that we are willing to accept.</li>
+<li>In the <strong>p-value approach</strong>, the p-value is the right-tail area beyond the observed statistic, \\(P(\\chi^2_{df} > \\chi^2_{\\text{observed}})\\), where \\(\\chi^2_{df}\\) denotes a chi-square random variable with \\(df\\) degrees of freedom (given below for each test); reject \\(H_0\\) when the p-value is at most \\(\\alpha\\).</li>
+<li>In the <strong>critical value approach</strong>, the <strong>critical value</strong> \\(\\chi^2_{\\alpha,\\,df}\\) is the point on the chi-square distribution with \\(df\\) degrees of freedom that cuts off an area of \\(\\alpha\\) in the right tail, and the values of \\(\\chi^2\\) beyond it form the <strong>rejection region</strong>. Reject \\(H_0\\) when \\(\\chi^2 > \\chi^2_{\\alpha,\\,df}\\); otherwise fail to reject \\(H_0\\).</li>
+<li>For example, with \\(\\alpha = 0.05\\) and \\(df = 3\\), the critical value is \\(\\chi^2_{0.05,\\,3} \\approx 7.815\\), so \\(H_0\\) is rejected when \\(\\chi^2 > 7.815\\). The p-value approach and the critical value approach always lead to the same decision.</li>
 <li>The approximation is reliable when every expected count is at least 5.</li>
 </ul>
 <p class="rv-h">Goodness-of-fit test</p>
@@ -2060,8 +2072,39 @@ const REVIEWS = {
 <p class="rv-h">The F test</p>
 <ul>
 <li>The test statistic is \\(F = \\dfrac{MSTr}{MSE}\\), the ratio of between-group variability to within-group variability.</li>
-<li>A large \\(F\\) value (or equivalently a small p-value) is evidence against \\(H_0\\); reject \\(H_0\\) when the p-value is at most \\(\\alpha\\).</li>
-<li>A significant result (i.e., the p-value is no greater than the significance level \\(\\alpha\\)) shows that the means are not all equal, but it does not say which means differ; that requires follow-up pair-wise comparisons (there are many methods, one of which is the conservative Bonferroni method).</li>
+<li>A large \\(F\\) value is evidence against \\(H_0\\), so the test is <strong>right-tailed</strong>. The <strong>significance level</strong> \\(\\alpha\\) (commonly 0.05) is the probability of rejecting \\(H_0\\) when it is actually true that we are willing to accept.</li>
+<li>In the <strong>p-value approach</strong>, the p-value is the right-tail area beyond the observed statistic, \\(P(F_{k-1,\\,n-k} > F_{\\text{observed}})\\), where \\(F_{k-1,\\,n-k}\\) denotes a random variable with an F-distribution having \\(k-1\\) numerator and \\(n-k\\) denominator degrees of freedom; reject \\(H_0\\) when the p-value is at most \\(\\alpha\\).</li>
+<li>In the <strong>critical value approach</strong>, the <strong>critical value</strong> \\(F_{\\alpha,\\,k-1,\\,n-k}\\) is the point on that F-distribution that cuts off an area of \\(\\alpha\\) in the right tail, and the values of \\(F\\) beyond it form the <strong>rejection region</strong>. Reject \\(H_0\\) when \\(F > F_{\\alpha,\\,k-1,\\,n-k}\\); otherwise fail to reject \\(H_0\\).</li>
+<li>For example, with \\(k = 3\\) groups, \\(n = 30\\) observations, and \\(\\alpha = 0.05\\), the critical value is \\(F_{0.05,\\,2,\\,27} \\approx 3.35\\), so \\(H_0\\) is rejected when \\(F > 3.35\\). The p-value approach and the critical value approach always lead to the same decision.</li>
+<li>A significant result (that is, the p-value is no greater than \\(\\alpha\\), or \\(F\\) lies in the rejection region) shows that the means are not all equal, but it does not say which means differ or how large the differences are; the next two sections address those questions.</li>
+</ul>
+<p class="rv-h">Size of the effect: eta-squared</p>
+<ul>
+<li>The <strong>eta-squared</strong> statistic is \\(\\eta^2 = \\dfrac{SSTr}{SST} = \\dfrac{SSTr}{SSTr + SSE}\\), the proportion of the total variability in the response that is explained by group membership; it plays the same role in ANOVA that \\(R^2\\) plays in regression.</li>
+<li>Its value lies between 0 and 1, and larger values mean that the group differences account for more of the variability; as rough guidelines (not strict rules), values near 0.01 are considered small, near 0.06 medium, and near 0.14 or more large.</li>
+<li>It can be computed directly from the F statistic with \\(\\eta^2 = \\dfrac{(k-1)F}{(k-1)F + (n-k)}\\).</li>
+<li>Unlike the p-value, \\(\\eta^2\\) does not automatically shrink or grow just because the sample is larger, so it tells us whether a statistically significant difference is also a <em>practically</em> important one; the sample value slightly overestimates the population value when the groups are small.</li>
+</ul>
+<p class="rv-h">Follow-up pairwise comparisons: the Bonferroni method</p>
+<ul>
+<li>With \\(k\\) groups there are \\(m = \\dfrac{k(k-1)}{2}\\) pairs of means to compare (for example, \\(k = 4\\) groups give \\(m = 6\\) pairs).</li>
+<li>Testing each pair at level \\(\\alpha\\) is not safe, because the chance of at least one false rejection across the whole family of tests (the <strong>family-wise error rate</strong>) grows with \\(m\\); for \\(m = 6\\) independent tests at \\(\\alpha = 0.05\\) it is about \\(1 - 0.95^6 \\approx 0.26\\).</li>
+<li>The <strong>Bonferroni method</strong> keeps the family-wise error rate at no more than \\(\\alpha\\) by testing each pair at the smaller level \\(\\alpha/m\\); for example, \\(\\alpha = 0.05\\) and \\(m = 6\\) give a per-pair level of \\(0.05/6 \\approx 0.0083\\).</li>
+<li>To compare groups \\(i\\) and \\(j\\) with sample means \\(\\bar{y}_i\\) and \\(\\bar{y}_j\\) and sample sizes \\(n_i\\) and \\(n_j\\), use \\(t = \\dfrac{\\bar{y}_i - \\bar{y}_j}{\\sqrt{MSE\\left(\\frac{1}{n_i} + \\frac{1}{n_j}\\right)}}\\), which takes \\(MSE\\) from the ANOVA as the estimate of the common variance and has \\(n-k\\) degrees of freedom.</li>
+<li>Declare groups \\(i\\) and \\(j\\) different when the p-value of this test is at most \\(\\alpha/m\\) (equivalently, when \\(|t| > t_{\\alpha/(2m),\\,n-k}\\), or when the adjusted p-value \\(\\min(1,\\, m \\times \\text{p-value})\\) is at most \\(\\alpha\\)).</li>
+<li>The simultaneous confidence interval for \\(\\mu_i - \\mu_j\\) is \\((\\bar{y}_i - \\bar{y}_j) \\pm t_{\\alpha/(2m),\\,n-k}\\sqrt{MSE\\left(\\frac{1}{n_i} + \\frac{1}{n_j}\\right)}\\); all \\(m\\) such intervals together have confidence at least \\(1-\\alpha\\), and a pair differs when its interval does not contain 0.</li>
+<li>The Bonferroni method is <strong>conservative</strong>: it guards against false positives, but it has less power to detect real differences, especially when \\(m\\) is large.</li>
+</ul>
+<p class="rv-h">Follow-up pairwise comparisons: Tukey's HSD</p>
+<ul>
+<li><strong>Tukey's honestly significant difference (HSD)</strong> compares all \\(m = \\dfrac{k(k-1)}{2}\\) pairs of means at once while keeping the family-wise error rate at \\(\\alpha\\); it is built on the <strong>studentized range distribution</strong>, which describes how far apart the largest and smallest of \\(k\\) sample means can be by chance alone.</li>
+<li>For groups \\(i\\) and \\(j\\), the test statistic is \\(q = \\dfrac{|\\bar{y}_i - \\bar{y}_j|}{\\sqrt{\\dfrac{MSE}{2}\\left(\\dfrac{1}{n_i} + \\dfrac{1}{n_j}\\right)}}\\), and \\(H_0: \\mu_i = \\mu_j\\) is rejected when \\(q > q_{\\alpha,\\,k,\\,n-k}\\), the upper-\\(\\alpha\\) critical value of the studentized range distribution with \\(k\\) groups and \\(n-k\\) degrees of freedom (found in a table or with software).</li>
+<li>Equivalently, groups \\(i\\) and \\(j\\) differ when \\(|\\bar{y}_i - \\bar{y}_j| > HSD_{ij}\\), where \\(HSD_{ij} = q_{\\alpha,\\,k,\\,n-k}\\sqrt{\\dfrac{MSE}{2}\\left(\\dfrac{1}{n_i} + \\dfrac{1}{n_j}\\right)}\\).</li>
+<li><strong>Equal sample sizes:</strong> when every group has the same size \\(m\\), a single threshold \\(HSD = q_{\\alpha,\\,k,\\,n-k}\\sqrt{\\dfrac{MSE}{m}}\\) applies to every pair.</li>
+<li><strong>Unequal sample sizes:</strong> the same formula is used with the sizes \\(n_i\\) and \\(n_j\\) of the two groups being compared (the <strong>Tukey&ndash;Kramer</strong> method), so each pair has its own threshold, and pairs involving small groups need a larger gap to be declared different; the method is slightly conservative in this case.</li>
+<li>The simultaneous confidence interval for \\(\\mu_i - \\mu_j\\) is \\((\\bar{y}_i - \\bar{y}_j) \\pm HSD_{ij}\\); all \\(m\\) intervals together have confidence at least \\(1-\\alpha\\), and a pair differs when its interval does not contain 0.</li>
+<li>For comparing <em>all</em> pairs, Tukey's HSD gives narrower intervals (more power) than the Bonferroni method, while Bonferroni can be applied to any chosen set of comparisons; like the F test, both rely on independent samples, approximately normal populations, and similar spreads.</li>
+<li>It is possible, especially when the F test is only barely significant or some groups are small, for the F test to reject \\(H_0\\) while no individual pair is significant in Tukey's comparisons.</li>
 </ul>`,
   14: `
 <p class="rv-h">Simple linear regression</p>
@@ -2491,7 +2534,12 @@ summary(fit)        # df, SS, MS, F, p-value
 TukeyHSD(fit)       # which means differ?
 # Check assumptions
 bartlett.test(y ~ g)
-plot(fit, which = 1:2)`}],
+plot(fit, which = 1:2)`},
+{t:"Eta-squared and Bonferroni comparisons",c:
+`ss <- summary(fit)[[1]][["Sum Sq"]]
+ss[1] / sum(ss)                                          # eta-squared = SSTr / SST
+pairwise.t.test(y, g, p.adjust.method = "bonferroni")    # Bonferroni-adjusted p-values
+# TukeyHSD() also handles unequal sample sizes (the Tukey-Kramer method).`}],
 14:[
 {t:"Simple linear regression",c:
 `d <- data.frame(x = c(2, 4, 5, 7, 8, 10, 12),
@@ -2615,6 +2663,250 @@ function renderProblems(){
     document.getElementById('rBtn').style.display  = RCODE[id] ? 'inline-flex' : 'none';
   };
 })();
+</script>
+
+<script>
+/* =========================================================================
+   ANDROGEN WORKED EXAMPLES  -  PART 1 (Topic 13: one-way ANOVA)
+   Paste this whole block as a NEW <script> right before </body>, after the existing add-on script.
+   Part 2 (Topics 9 and 12) only adds  EXAMPLES[9] = [...]  and  EXAMPLES[12] = [...].
+   ========================================================================= */
+const EXAMPLES = {};
+const EXAMPLES_INTRO = `<p>Androgens are sex hormones that everyone has, although males naturally make more; testosterone is the main androgen, and androgens help with bone density, muscle development, and red blood cell production. In females, doctors screen for high androgen levels with the <strong>free androgen index (FAI)</strong>, which compares total testosterone with the carrier protein SHBG, and the most common cause of high androgens is polycystic ovary syndrome (PCOS; the article now also uses the name PMOS). In males, the concern is usually <strong>low testosterone</strong> (male hypogonadism). Source for the background: <a href="https://my.clevelandclinic.org/health/articles/22002-androgens" target="_blank" rel="noopener">Cleveland Clinic, &ldquo;Androgens&rdquo;</a>.</p>`;
+
+EXAMPLES[13] = [
+  { title: `Example 1: Total testosterone across four PCOS phenotypes (summary statistics, unequal sample sizes)`, body: `
+<p><strong>Context.</strong> Women with high androgen levels (hyperandrogenism) are often diagnosed with PCOS, and PCOS is classified into four phenotypes. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6683693/" target="_blank" rel="noopener">Sachdeva et al. (2019)</a> compared serum total testosterone (nmol/L) across 164 women in the four NIH/Rotterdam phenotypes:</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Phenotype</th><th>\\(n_i\\)</th><th>\\(\\bar{x}_i\\)</th><th>\\(s_i\\)</th></tr></thead><tbody>
+<tr><td style="text-align:left">A: hyperandrogenism + ovulatory dysfunction + polycystic ovaries</td><td>111</td><td>2.89</td><td>1.37</td></tr>
+<tr><td style="text-align:left">B: hyperandrogenism + ovulatory dysfunction</td><td>18</td><td>2.60</td><td>1.01</td></tr>
+<tr><td style="text-align:left">C: hyperandrogenism + polycystic ovaries</td><td>29</td><td>2.44</td><td>1.02</td></tr>
+<tr><td style="text-align:left">D: non-hyperandrogenic PCOS</td><td>6</td><td>1.63</td><td>0.64</td></tr></tbody></table>
+<p>Test at \\(\\alpha = 0.05\\) whether mean total testosterone differs among the phenotypes, and if it does, find which phenotypes differ.</p>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and conditions</div>
+<p>\\(H_0: \\mu_A = \\mu_B = \\mu_C = \\mu_D\\) versus \\(H_1\\): at least one mean differs. The samples are assumed independent and approximately normal. For the spreads, the largest standard deviation is 1.37 and the smallest is 0.64, so the ratio is \\(1.37/0.64 \\approx 2.14\\). Because the largest SD is <em>not</em> less than twice the smallest (\\(2 \\times 0.64 = 1.28\\)), the similar-spreads condition is not met, and group D has only 6 women, so the conclusions below should be treated with caution.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: the ANOVA table</div>
+<p>The grand mean weights each group mean by its size: \\(\\bar{\\bar{x}} = \\dfrac{111(2.89) + 18(2.60) + 29(2.44) + 6(1.63)}{164} = 2.7325\\).</p>
+<p>\\(SSTr = \\sum n_i(\\bar{x}_i - \\bar{\\bar{x}})^2 = 12.8437\\) and \\(SSE = \\sum (n_i - 1)s_i^2 = 254.9799\\), so \\(SST = 267.8236\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr></thead><tbody>
+<tr><td style="text-align:left">Treatment (between)</td><td>3</td><td>12.8437</td><td>4.2812</td><td>2.686</td></tr>
+<tr><td style="text-align:left">Error (within)</td><td>160</td><td>254.9799</td><td>1.5936</td><td></td></tr>
+<tr><td style="text-align:left">Total</td><td>163</td><td>267.8236</td><td></td><td></td></tr></tbody></table>
+<p>With \\(df = (3, 160)\\), the critical value is \\(F_{0.05,\\,3,\\,160} \\approx 2.661\\). Since \\(F = 2.686 > 2.661\\) (p-value \\(\\approx 0.0484\\), which is below 0.05), we reject \\(H_0\\), but only just.</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: effect size \\(\\eta^2\\)</div>
+<p>\\(\\eta^2 = \\dfrac{SSTr}{SST} = \\dfrac{12.8437}{267.8236} = 0.0480\\). About 4.8% of the variability in total testosterone is explained by phenotype, which is a small-to-medium effect.</p></div>
+<div class="ex-block"><div class="ex-label">Step 4: Tukey&ndash;Kramer comparisons (unequal sample sizes)</div>
+<p>The critical value from the studentized range distribution is \\(q_{0.05,\\,4,\\,160} \\approx 3.672\\). For each pair, \\(HSD_{ij} = q\\sqrt{\\dfrac{MSE}{2}\\left(\\dfrac{1}{n_i} + \\dfrac{1}{n_j}\\right)}\\) with \\(MSE = 1.5936\\), and a pair differs when \\(|\\bar{x}_i - \\bar{x}_j| > HSD_{ij}\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Pair</th><th>\\(n_i, n_j\\)</th><th>\\(\\bar{x}_i - \\bar{x}_j\\)</th><th>\\(SE^*\\)</th><th>\\(HSD\\)</th><th>\\(q\\)</th><th>p-value</th><th>Differ?</th></tr></thead><tbody><tr><td style="text-align:left">A vs B</td><td>111, 18</td><td>0.29</td><td>0.2268</td><td>0.833</td><td>1.279</td><td>0.803</td><td>no</td></tr><tr><td style="text-align:left">A vs C</td><td>111, 29</td><td>0.45</td><td>0.1862</td><td>0.684</td><td>2.417</td><td>0.322</td><td>no</td></tr><tr><td style="text-align:left">A vs D</td><td>111, 6</td><td>1.26</td><td>0.3741</td><td>1.374</td><td>3.368</td><td>0.085</td><td>no</td></tr><tr><td style="text-align:left">B vs C</td><td>18, 29</td><td>0.16</td><td>0.2679</td><td>0.983</td><td>0.597</td><td>0.975</td><td>no</td></tr><tr><td style="text-align:left">B vs D</td><td>18, 6</td><td>0.97</td><td>0.4208</td><td>1.545</td><td>2.305</td><td>0.365</td><td>no</td></tr><tr><td style="text-align:left">C vs D</td><td>29, 6</td><td>0.81</td><td>0.4003</td><td>1.470</td><td>2.023</td><td>0.482</td><td>no</td></tr></tbody></table>
+<p>Here \\(SE^* = \\sqrt{\\tfrac{MSE}{2}(\\tfrac{1}{n_i} + \\tfrac{1}{n_j})}\\). No pair exceeds its HSD, so Tukey does not identify any specific pair, even though the overall F test was (barely) significant. The pair with the largest gap, A versus D (1.26 nmol/L), comes closest, but group D has only 6 women, so its HSD is wide.</p></div>
+<p><strong>Conclusion.</strong> There is borderline evidence (p &asymp; 0.0484) that mean total testosterone differs across PCOS phenotypes, with phenotype A highest and phenotype D lowest, but the data do not show which specific phenotypes differ. Because the spread condition is not met and one group is small, this result should be confirmed with larger groups.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>(a) Compute \\(\\eta^2\\) from the F statistic using \\(\\eta^2 = \\dfrac{(k-1)F}{(k-1)F + (n-k)}\\) and check that it matches \\(SSTr/SST\\).</p>
+<p>(b) Which pair has the <em>smallest</em> HSD, and why?</p>
+<details><summary>Show answers</summary>
+<p>(a) \\(\\dfrac{3(2.686)}{3(2.686) + 160} = 0.0480\\), the same as \\(SSTr/SST\\).</p>
+<p>(b) Pair A versus C has the smallest HSD (0.684), because it involves the two largest groups (111 and 29 women), so the standard error of the difference is smallest.</p></details></details>` },
+  { title: `Example 2: Testosterone in men by waist-circumference category (raw data, equal sample sizes)`, body: `
+<p><strong>Context.</strong> Testosterone levels in men decline with age, and low testosterone is common with abdominal obesity. A clinic compares morning serum total testosterone (ng/dL) across three waist-circumference categories (adult male risk thresholds), with \\(n = 5\\) men per group (\\(N = 15\\)); these are illustrative data.</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Waist category</th><th colspan="5">Total testosterone (ng/dL)</th><th>\\(\\bar{x}\\)</th><th>\\(s\\)</th></tr></thead><tbody>
+<tr><td style="text-align:left">Normal (&lt; 94 cm)</td><td>510</td><td>540</td><td>495</td><td>525</td><td>530</td><td>520</td><td>17.68</td></tr>
+<tr><td style="text-align:left">Elevated (94&ndash;101.9 cm)</td><td>420</td><td>445</td><td>410</td><td>435</td><td>440</td><td>430</td><td>14.58</td></tr>
+<tr><td style="text-align:left">Abdominal obesity (&ge; 102 cm)</td><td>330</td><td>355</td><td>320</td><td>345</td><td>350</td><td>340</td><td>14.58</td></tr></tbody></table>
+<p>Test at \\(\\alpha = 0.05\\) whether mean testosterone differs among the three groups, and if so, use Tukey's HSD to compare the groups.</p>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and conditions</div>
+<p>\\(H_0: \\mu_1 = \\mu_2 = \\mu_3\\) versus \\(H_1\\): at least one mean differs. The standard deviations are 17.68, 14.58, and 14.58; the largest (17.68) is less than twice the smallest (\\(2 \\times 14.58 = 29.15\\)), so the similar-spreads condition is met.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: the ANOVA table</div>
+<p>The grand mean is \\(\\bar{\\bar{x}} = 430\\), \\(SSTr = 5\\left[(520 - 430)^2 + (430 - 430)^2 + (340 - 430)^2\\right] = 81000\\), and \\(SSE = 4(17.68^2 + 14.58^2 + 14.58^2) = 2950\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr></thead><tbody>
+<tr><td style="text-align:left">Treatment (between)</td><td>2</td><td>81000.00</td><td>40500.00</td><td>164.746</td></tr>
+<tr><td style="text-align:left">Error (within)</td><td>12</td><td>2950.00</td><td>245.83</td><td></td></tr>
+<tr><td style="text-align:left">Total</td><td>14</td><td>83950.00</td><td></td><td></td></tr></tbody></table>
+<p>The critical value is \\(F_{0.05,\\,2,\\,12} \\approx 3.885\\). Since \\(F = 164.75 > 3.885\\) (p-value \\(< 0.0001\\)), we reject \\(H_0\\): the mean testosterone level is not the same in all three waist categories.</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: effect size \\(\\eta^2\\)</div>
+<p>\\(\\eta^2 = \\dfrac{81000}{83950} = 0.9649\\), so waist category explains about 96.5% of the variability in testosterone, a very large effect.</p></div>
+<div class="ex-block"><div class="ex-label">Step 4: Tukey's HSD (equal sample sizes)</div>
+<p>With equal group sizes \\(m = 5\\), one threshold serves every pair: \\(HSD = q_{0.05,\\,3,\\,12}\\sqrt{\\dfrac{MSE}{m}} = 3.773\\sqrt{\\dfrac{245.83}{5}} = 26.46\\) ng/dL.</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Pair</th><th>\\(\\bar{x}_i - \\bar{x}_j\\)</th><th>95% simultaneous CI</th><th>p-value</th><th>Differ?</th></tr></thead><tbody><tr><td style="text-align:left">Normal &minus; Elevated</td><td>90</td><td>(63.54, 116.46)</td><td>< 0.0001</td><td>yes</td></tr><tr><td style="text-align:left">Normal &minus; Obese</td><td>180</td><td>(153.54, 206.46)</td><td>< 0.0001</td><td>yes</td></tr><tr><td style="text-align:left">Elevated &minus; Obese</td><td>90</td><td>(63.54, 116.46)</td><td>< 0.0001</td><td>yes</td></tr></tbody></table>
+<p>Every difference exceeds 26.46, so all three pairs differ significantly.</p></div>
+<p><strong>Conclusion.</strong> Mean testosterone falls steadily as waist category increases: about 520 ng/dL (normal), 430 (elevated), and 340 (abdominal obesity), and every pair differs significantly. Because waist category was not assigned, this shows an association, not that abdominal fat causes lower testosterone.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>(a) Repeat the Tukey comparisons at \\(\\alpha = 0.01\\), given \\(q_{0.01,\\,3,\\,12} \\approx 5.046\\). (b) For the Normal-versus-Elevated pair, compare the Tukey margin of error with the Bonferroni margin of error \\(t_{\\alpha/(2m),\\,n-k}\\sqrt{MSE(\\tfrac{1}{5} + \\tfrac{1}{5})}\\), where \\(m = 3\\) and \\(t_{0.05/6,\\,12} \\approx 2.779\\).</p>
+<details><summary>Show answers</summary>
+<p>(a) \\(HSD = 5.046\\sqrt{245.83/5} = 35.38\\); the differences 90, 90, and 180 all exceed it, so all pairs still differ.</p>
+<p>(b) Tukey: 26.46. Bonferroni: 2.779 \\(\\times \\sqrt{245.83(0.4)} = 27.56\\). Tukey's margin is smaller, so it is the more powerful method when comparing all pairs.</p></details></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>y <- c(510,540,495,525,530, 420,445,410,435,440, 330,355,320,345,350)
+g <- factor(rep(c("Normal","Elevated","Obese"), each = 5),
+            levels = c("Normal","Elevated","Obese"))
+fit <- aov(y ~ g)
+summary(fit)
+TukeyHSD(fit, conf.level = 0.95)   # R reports later-minus-earlier, e.g. Elevated-Normal = -90
+ss <- summary(fit)[[1]][["Sum Sq"]]; ss[1] / sum(ss)    # eta-squared
+pairwise.t.test(y, g, p.adjust.method = "bonferroni")   # Bonferroni comparison</code></pre>` },
+  { title: `Example 3: Free androgen index in women by waist-circumference category (raw data, \u03b1 = 0.01)`, body: `
+<p><strong>Context.</strong> In women, high androgen levels are checked with the free androgen index (FAI), and high androgens are linked with obesity. Researchers compare FAI (%) across three waist-circumference groups (adult female risk thresholds), with \\(n = 5\\) women per group; these are illustrative data. Use \\(\\alpha = 0.01\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Waist category</th><th colspan="5">FAI (%)</th><th>\\(\\bar{x}\\)</th><th>\\(s\\)</th></tr></thead><tbody>
+<tr><td style="text-align:left">Normal (&lt; 80 cm)</td><td>2.4</td><td>3.0</td><td>2.8</td><td>2.6</td><td>3.2</td><td>2.8</td><td>0.316</td></tr>
+<tr><td style="text-align:left">Elevated (80&ndash;87.9 cm)</td><td>4.5</td><td>5.1</td><td>4.8</td><td>4.7</td><td>4.9</td><td>4.8</td><td>0.224</td></tr>
+<tr><td style="text-align:left">Abdominal obesity (&ge; 88 cm)</td><td>7.2</td><td>8.0</td><td>7.5</td><td>7.6</td><td>7.7</td><td>7.6</td><td>0.292</td></tr></tbody></table>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and conditions</div>
+<p>\\(H_0: \\mu_1 = \\mu_2 = \\mu_3\\) versus \\(H_1\\): at least one mean differs, at \\(\\alpha = 0.01\\). The standard deviations are 0.316, 0.224, and 0.292; the largest (0.316) is less than twice the smallest (\\(2 \\times 0.224 = 0.447\\)), so the similar-spreads condition is met.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: the ANOVA table</div>
+<p>The grand mean is \\(\\bar{\\bar{x}} = 5.067\\), \\(SSTr = 58.133\\), and \\(SSE = 0.940\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Source</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr></thead><tbody>
+<tr><td style="text-align:left">Treatment (between)</td><td>2</td><td>58.133</td><td>29.067</td><td>371.064</td></tr>
+<tr><td style="text-align:left">Error (within)</td><td>12</td><td>0.940</td><td>0.078</td><td></td></tr>
+<tr><td style="text-align:left">Total</td><td>14</td><td>59.073</td><td></td><td></td></tr></tbody></table>
+<p>The critical value is \\(F_{0.01,\\,2,\\,12} \\approx 6.927\\). Since \\(F = 371.06 > 6.927\\) (p-value \\(< 0.0001\\)), we reject \\(H_0\\) at the 1% level.</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: effect size \\(\\eta^2\\)</div>
+<p>\\(\\eta^2 = \\dfrac{58.133}{59.073} = 0.9841\\): waist category explains about 98.4% of the variability in FAI.</p></div>
+<div class="ex-block"><div class="ex-label">Step 4: Tukey's HSD at \\(\\alpha = 0.01\\)</div>
+<p>\\(HSD = q_{0.01,\\,3,\\,12}\\sqrt{\\dfrac{MSE}{5}} = 5.046\\sqrt{\\dfrac{0.0783}{5}} = 0.632\\) FAI percentage points.</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Pair</th><th>\\(\\bar{x}_i - \\bar{x}_j\\)</th><th>99% simultaneous CI</th><th>p-value</th><th>Differ?</th></tr></thead><tbody><tr><td style="text-align:left">Normal &minus; Elevated</td><td>-2.00</td><td>(-2.632, -1.368)</td><td>< 0.0001</td><td>yes</td></tr><tr><td style="text-align:left">Normal &minus; Obese</td><td>-4.80</td><td>(-5.432, -4.168)</td><td>< 0.0001</td><td>yes</td></tr><tr><td style="text-align:left">Elevated &minus; Obese</td><td>-2.80</td><td>(-3.432, -2.168)</td><td>< 0.0001</td><td>yes</td></tr></tbody></table>
+<p>All three differences exceed 0.632, so every pair differs significantly.</p></div>
+<p><strong>Conclusion.</strong> Mean FAI rises with waist category (2.8, 4.8, and 7.6), and all pairs differ at the 1% family-wise level. This is an association in observational data and does not show that abdominal fat causes higher androgen levels.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>Compare the Tukey margin 0.632 with the Bonferroni margin \\(t_{\\alpha/(2m),\\,n-k}\\sqrt{MSE(\\tfrac{1}{5} + \\tfrac{1}{5})}\\) for \\(\\alpha = 0.01\\) and \\(m = 3\\), where \\(t_{0.01/6,\\,12} \\approx 3.649\\). Which method is less conservative?
+<details><summary>Show answer</summary>
+<p>Bonferroni: 3.649 \\(\\times \\sqrt{0.0783(0.4)} = 0.646\\), slightly wider than Tukey's 0.632. Tukey is less conservative for all pairwise comparisons.</p></details></p></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>fai <- c(2.4,3.0,2.8,2.6,3.2, 4.5,5.1,4.8,4.7,4.9, 7.2,8.0,7.5,7.6,7.7)
+g <- factor(rep(c("Normal","Elevated","Obese"), each = 5),
+            levels = c("Normal","Elevated","Obese"))
+fit <- aov(fai ~ g)
+summary(fit)
+TukeyHSD(fit, conf.level = 0.99)</code></pre>` }
+];
+
+(function(){
+  const css = document.createElement('style');
+  css.textContent = `
+    .ex-case{margin:0 0 26px;padding-bottom:18px;border-bottom:2px solid var(--line);}
+    .ex-case:last-child{border-bottom:none;}
+    .ex-case > h4{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--accent-dark);margin:0 0 10px;}
+    .modal-body .cc-table{margin:8px 0 12px;font-size:0.82rem;}
+    details.ex-try{background:#fff8e8;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0;}
+    details.ex-try summary{cursor:pointer;font-weight:600;color:var(--ink);}
+    details.ex-try details{margin-top:8px;}
+    details.ex-try details summary{color:var(--accent-dark);font-weight:600;font-size:0.9rem;}`;
+  document.head.appendChild(css);
+
+  function openExamples(){
+    const items = EXAMPLES[currentTopicId]; if(!items) return;
+    const title = TOPICS.find(t => t.id === currentTopicId).title.replace(/^\d+\.\s*/, '');
+    const html = EXAMPLES_INTRO + items.map(it => '<div class="ex-case"><h4>' + it.title + '</h4>' + it.body + '</div>').join('');
+    openModal('Worked examples: androgen levels', title, html, true);
+  }
+
+  const bar = document.querySelector('.review-actions');
+  const btn = document.createElement('button');
+  btn.className = 'btn-examples'; btn.id = 'exBtn'; btn.style.display = 'none';
+  btn.innerHTML = '<span class="ico">i</span>Worked examples';
+  btn.addEventListener('click', openExamples);
+  bar.appendChild(btn);
+
+  const prevSelect = selectTopic;
+  selectTopic = function(id){
+    prevSelect(id);
+    document.getElementById('exBtn').style.display = EXAMPLES[id] ? 'inline-flex' : 'none';
+  };
+})();
+
+</script>
+<script>
+/* =========================================================================
+   ANDROGEN WORKED EXAMPLES  -  PART 2 (Topic 9: two proportions, Topic 12: chi-square)
+   Paste as a NEW <script> block AFTER the Part 1 block (it only adds to EXAMPLES).
+   ========================================================================= */
+EXAMPLES[9] = [
+  { title: `Example 1: Anemia and low testosterone in older men (InCHIANTI, observational)`, body: `
+<p><strong>Context.</strong> Low testosterone in men is called hypogonadism, and testosterone also helps the body make red blood cells. In the population-based <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5433757/" target="_blank" rel="noopener">InCHIANTI study</a> of adults aged 65 and older, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2645631/" target="_blank" rel="noopener">Ferrucci et al. (2006)</a> evaluated whether low serum testosterone is associated with anemia. Among men in the <em>lowest</em> quartile of total testosterone (\\(\\lt  354\\text{ ng/dL}\\)), 14 of 99 had anemia at baseline; among men in the <em>highest</em> quartile (\\(\\gt  500\\text{ ng/dL}\\)), 3 of 100 had anemia.</p>
+<p>(a) Estimate the difference in anemia proportions and give a 95% confidence interval. (b) Test \\(H_0: p_1 = p_2\\) against \\(H_1: p_1 \\ne p_2\\) at \\(\\alpha = 0.05\\). (c) Check the conditions.</p>
+<div class="ex-block"><div class="ex-label">Step 1: sample proportions</div>
+<p>\\(\\hat{p}_1 = \\dfrac{14}{99} = 0.1414\\) (lowest quartile) and \\(\\hat{p}_2 = \\dfrac{3}{100} = 0.0300\\) (highest quartile), so \\(\\hat{p}_1 - \\hat{p}_2 = 0.1114\\).</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: 95% confidence interval (unpooled standard error)</div>
+<p>\\(SE = \\sqrt{\\dfrac{0.1414(1-0.1414)}{99} + \\dfrac{0.0300(1-0.0300)}{100}} = 0.0390\\), so the interval is \\(0.1114 \\pm 1.96(0.0390) = (0.0351,\\ 0.1878)\\).</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: test with the pooled proportion</div>
+<p>\\(\\hat{p} = \\dfrac{14 + 3}{99 + 100} = 0.0854\\) and \\(SE_{pool} = \\sqrt{0.0854(1 - 0.0854)\\left(\\dfrac{1}{99} + \\dfrac{1}{100}\\right)} = 0.0396\\), so \\(z = \\dfrac{0.1114}{0.0396} = 2.81\\).</p>
+<p>The critical value approach rejects \\(H_0\\) when \\(|z| \\gt  z_{0.025} = 1.96\\); since \\(2.81 \\gt  1.96\\), we reject (p-value \\(\\approx 0.0049\\)).</p></div>
+<div class="ex-block"><div class="ex-label">Step 4: check the conditions</div>
+<p>The interval needs at least 10 successes and 10 failures in each sample, but the highest quartile has only <strong>3</strong> men with anemia, so the condition fails. For the test, the pooled expected counts are \\(n_1\\hat{p} = 8.46\\) and \\(n_2\\hat{p} = 8.54\\) (both below 10), so the condition fails as well. The normal approximation is therefore not reliable here; <strong>Fisher's exact test</strong> (software) is the appropriate test, and it also gives a small p-value (\\(\\approx 0.0052\\)).</p></div>
+<p><strong>Conclusion.</strong> Anemia was much more common among men with low testosterone (14.1%) than among men with high testosterone (3.0%), and every method here points the same way. Because this is observational, it shows an <em>association</em>, not that low testosterone causes anemia.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>Compute the relative risk \\(\\hat{p}_1/\\hat{p}_2\\) and explain in one sentence why the condition check matters even though the p-value is small.</p>
+<details><summary>Show answer</summary>
+<p>\\(\\hat{p}_1/\\hat{p}_2 = 0.1414/0.0300 \\approx 4.71\\): men in the lowest quartile were about 4.7 times as likely to have anemia. With only 3 events in one group, the sampling distribution of \\(\\hat{p}_2\\) is far from normal, so the z-based p-value and interval can be inaccurate; an exact test avoids the problem.</p></details></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>prop.test(c(14, 3), c(99, 100), correct = FALSE)   # X-squared = z^2
+fisher.test(matrix(c(14, 85, 3, 97), nrow = 2, byrow = TRUE))</code></pre>` },
+  { title: `Example 2: Progression from prediabetes to diabetes with testosterone gel (TRAVERSE, randomized trial)`, body: `
+<p><strong>Context.</strong> Testosterone replacement is prescribed for men with hypogonadism, and men with low testosterone often have prediabetes. In the randomized, double-blind, placebo-controlled <a href="https://pubmed.ncbi.nlm.nih.gov/37660720/" target="_blank" rel="noopener">TRAVERSE Diabetes Study</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10845044/" target="_blank" rel="noopener">Bhasin et al. (2024)</a> followed men aged 45&ndash;80 with confirmed hypogonadism (\\(\\lt  300\\text{ ng/dL}\\)) and prediabetes. At the 12-month visit, 45 of 575 men assigned to daily 1.62% testosterone gel had progressed to diabetes, compared with 57 of 533 men assigned to placebo gel.</p>
+<p>Do the data show a difference in the proportion who progressed to diabetes? Use \\(\\alpha = 0.05\\).</p>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and conditions</div>
+<p>\\(H_0: p_{T} = p_{P}\\) versus \\(H_1: p_{T} \\ne p_{P}\\). The successes and failures are 45 and 530 (testosterone) and 57 and 476 (placebo), all at least 10, so the interval conditions hold. The pooled expected counts (52.9, 522.1, 49.1, 483.9) are all at least 10, so the test conditions hold too.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: estimate and interval</div>
+<p>\\(\\hat{p}_T = \\dfrac{45}{575} = 0.0783\\) and \\(\\hat{p}_P = \\dfrac{57}{533} = 0.1069\\), so \\(\\hat{p}_T - \\hat{p}_P = -0.0287\\). With \\(SE = 0.0175\\), the 95% interval is \\(-0.0287 \\pm 1.96(0.0175) = (-0.0629,\\ 0.0055)\\), which <strong>contains 0</strong>.</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: test</div>
+<p>\\(\\hat{p} = \\dfrac{45 + 57}{575 + 533} = 0.0921\\), \\(SE_{pool} = 0.0174\\), and \\(z = \\dfrac{-0.0287}{0.0174} = -1.65\\).</p>
+<p>Since \\(|z| = 1.65 \\lt  z_{0.025} = 1.96\\), we fail to reject \\(H_0\\) (p-value \\(\\approx 0.0990\\)).</p></div>
+<p><strong>Conclusion.</strong> At 12 months, 7.8% of men on testosterone gel and 10.7% on placebo had progressed to diabetes, but this difference is not statistically significant. Because assignment was randomized and blinded, a significant difference would support a causal effect; failing to reject does not prove the treatments are equal, only that these data do not show a difference.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>(a) Show that the conclusion from the confidence interval agrees with the test. (b) How is this design different from Example 1, and why does that matter for interpretation?</p>
+<details><summary>Show answers</summary>
+<p>(a) The 95% interval (-0.0629, 0.0055) contains 0, which is equivalent to failing to reject \\(H_0: p_T = p_P\\) at \\(\\alpha = 0.05\\). (b) Here the treatment was randomly assigned, so the groups are comparable apart from chance and the comparison can support a causal conclusion; in Example 1 the testosterone groups were observed, not assigned, so only an association can be claimed.</p></details></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>prop.test(c(45, 57), c(575, 533), correct = FALSE)</code></pre>` }
+];
+EXAMPLES[12] = [
+  { title: `Example 3: Anemia, sex, and bioavailable testosterone (InCHIANTI, 4 \u00d7 2 table)`, body: `
+<p><strong>Context.</strong> In the longitudinal phase of the InCHIANTI study, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2645631/" target="_blank" rel="noopener">Ferrucci et al. (2006)</a> followed 611 older adults (274 men and 337 women) who were free of anemia at baseline for 3 years. Participants were grouped by sex and by whether their baseline bioavailable testosterone was in the lowest sex-specific quartile (&ldquo;Low&rdquo;: \\(\\lt  68.1\\text{ ng/dL}\\) for men, \\(\\lt  5.7\\text{ ng/dL}\\) for women) or in the upper three quartiles (&ldquo;Normal&rdquo;).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Sex and testosterone group</th><th>Developed anemia</th><th>Remained nonanemic</th><th>Row total</th></tr></thead><tbody><tr><td style="text-align:left">Men &mdash; Low</td><td>13</td><td>49</td><td>62</td></tr><tr><td style="text-align:left">Men &mdash; Normal</td><td>10</td><td>202</td><td>212</td></tr><tr><td style="text-align:left">Women &mdash; Low</td><td>13</td><td>68</td><td>81</td></tr><tr><td style="text-align:left">Women &mdash; Normal</td><td>13</td><td>243</td><td>256</td></tr><tr><td style="text-align:left"><strong>Column total</strong></td><td>49</td><td>562</td><td>611</td></tr></tbody></table>
+<p>Test at \\(\\alpha = 0.05\\) whether developing anemia is related to the sex and testosterone group.</p>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and the type of test</div>
+<p>\\(H_0\\): developing anemia is independent of the sex and testosterone group; \\(H_1\\): the two variables are associated. All 611 adults came from one cohort and were classified by two categorical variables, so this is a <strong>test of independence</strong>. If instead the four groups were treated as four separate populations whose anemia rates are compared, it would be a <strong>test of homogeneity</strong>; the calculation is identical, and only the sampling design (and the wording of \\(H_0\\)) differs.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: expected counts</div>
+<p>Each expected count is \\(E = \\dfrac{\\text{row total} \\times \\text{column total}}{\\text{grand total}}\\); for example, Men &mdash; Low with anemia: \\(E = \\dfrac{62 \\times 49}{611} = 4.97\\).</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Group</th><th>Anemia</th><th>Nonanemic</th></tr></thead><tbody><tr><td style="text-align:left">Men &mdash; Low</td><td>4.97</td><td>57.03</td></tr><tr><td style="text-align:left">Men &mdash; Normal</td><td>17.00</td><td>195.00</td></tr><tr><td style="text-align:left">Women &mdash; Low</td><td>6.50</td><td>74.50</td></tr><tr><td style="text-align:left">Women &mdash; Normal</td><td>20.53</td><td>235.47</td></tr></tbody></table>
+<p>One expected count (4.97) is just below the usual minimum of 5, so the approximation is borderline and the result should be read with some care.</p></div>
+<div class="ex-block"><div class="ex-label">Step 3: the test statistic</div>
+<p>The contributions \\(\\dfrac{(O-E)^2}{E}\\) are:</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Group</th><th>Anemia</th><th>Nonanemic</th></tr></thead><tbody><tr><td style="text-align:left">Men &mdash; Low</td><td>12.961</td><td>1.130</td></tr><tr><td style="text-align:left">Men &mdash; Normal</td><td>2.883</td><td>0.251</td></tr><tr><td style="text-align:left">Women &mdash; Low</td><td>6.512</td><td>0.568</td></tr><tr><td style="text-align:left">Women &mdash; Normal</td><td>2.762</td><td>0.241</td></tr></tbody></table>
+<p>\\(\\chi^2 = 27.309\\) with \\(df = (4-1)(2-1) = 3\\). The critical value is \\(\\chi^2_{0.05,\\,3} = 7.815\\); since \\(27.309 \\gt  7.815\\) (p-value \\(< 0.0001\\)), we reject \\(H_0\\).</p></div>
+<p><strong>Conclusion.</strong> Anemia development is not independent of the sex and testosterone group: the 3-year anemia rates were 21.0% (men, low), 4.7% (men, normal), 16.0% (women, low), and 5.1% (women, normal). The two &ldquo;Low&rdquo; groups have much higher rates than the two &ldquo;Normal&rdquo; groups, but the test alone does not say which groups differ.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>(a) Using only the two men's rows, compare 13/62 with 10/212 with a two-proportion z-test, and show that \\(z^2\\) equals the \\(\\chi^2\\) statistic of the corresponding \\(2 \\times 2\\) table. (b) Do the same for the two women's rows (13/81 versus 13/256).</p>
+<details><summary>Show answers</summary>
+<p>(a) \\(\\hat{p} = \\dfrac{23}{274} = 0.0839\\), \\(z = 4.059\\), \\(z^2 = 16.475\\), which equals the \\(2 \\times 2\\) chi-square statistic (p-value \\(< 0.0001\\)): low-testosterone men developed anemia significantly more often. (b) \\(\\hat{p} = \\dfrac{26}{337} = 0.0772\\), \\(z = 3.225\\), \\(z^2 = 10.402\\) (p-value \\(0.0013\\)): the same conclusion for women. In both \\(2 \\times 2\\) subtables every expected count is at least 5 (the smallest are 5.20 for the men and 6.25 for the women), so the chi-square conditions hold.</p></details></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>tab <- matrix(c(13, 49,  10, 202,  13, 68,  13, 243), nrow = 4, byrow = TRUE,
+              dimnames = list(c("Men-Low", "Men-Normal", "Women-Low", "Women-Normal"),
+                              c("Anemia", "Nonanemic")))
+res <- chisq.test(tab, correct = FALSE)
+res            # X-squared, df = 3, p-value
+res$expected   # expected counts</code></pre>` },
+  { title: `Example 4: Is baseline glycemic status balanced between the two TRAVERSE arms? (test of homogeneity)`, body: `
+<p><strong>Context.</strong> People with low testosterone often also have prediabetes or diabetes. The TRAVERSE Diabetes Study (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10845044/" target="_blank" rel="noopener">Bhasin et al., 2024</a>) included 5,055 men with hypogonadism who had either prediabetes or diabetes at baseline, randomly assigned to testosterone gel or placebo gel. The baseline counts reported for the two arms (the JAMA Internal Medicine abstract and the Healio summary of the study) were:</p>
+<table class="cc-table"><thead><tr><th style="text-align:left">Arm</th><th>Prediabetes</th><th>Diabetes</th><th>Row total</th></tr></thead><tbody>
+<tr><td style="text-align:left">Testosterone gel</td><td>607</td><td>1917</td><td>2524</td></tr>
+<tr><td style="text-align:left">Placebo gel</td><td>568</td><td>1963</td><td>2531</td></tr>
+<tr><td style="text-align:left"><strong>Column total</strong></td><td>1175</td><td>3880</td><td>5055</td></tr></tbody></table>
+<p>In a randomized trial the two arms should look alike at baseline. Test at \\(\\alpha = 0.05\\) whether the distribution of baseline glycemic status is the same in the two arms.</p>
+<div class="ex-block"><div class="ex-label">Step 1: hypotheses and the type of test</div>
+<p>\\(H_0\\): the distribution of glycemic status (prediabetes versus diabetes) is the same in the testosterone and placebo populations; \\(H_1\\): the distributions differ. The two arms are two groups assigned by the investigators, and we compare the distribution of one categorical variable across them, so this is a <strong>test of homogeneity</strong>.</p></div>
+<div class="ex-block"><div class="ex-label">Step 2: expected counts and the statistic</div>
+<p>For example, testosterone with prediabetes: \\(E = \\dfrac{2524 \\times 1175}{5055} = 586.7\\). The four expected counts are 586.7, 1937.3, 588.3, and 1942.7, all far above 5. Then \\(\\chi^2 = \\sum \\dfrac{(O-E)^2}{E} = 1.830\\) with \\(df = (2-1)(2-1) = 1\\).</p>
+<p>The critical value is \\(\\chi^2_{0.05,\\,1} = 3.841\\). Since \\(1.830 \\lt 3.841\\) (p-value \\(\\approx 0.1761\\)), we fail to reject \\(H_0\\).</p></div>
+<p><strong>Conclusion.</strong> There is no evidence that baseline glycemic status differs between the arms (prediabetes: 24.0% on testosterone versus 22.4% on placebo), which is what randomization is supposed to produce. As a check, the two-proportion z-test gives \\(z = 1.353\\), and \\(z^2 = 1.830\\) equals the chi-square statistic for this \\(2 \\times 2\\) table.</p>
+<details class="ex-try"><summary>Try it yourself</summary>
+<p>(a) If the p-value had been 0.001, what would that suggest about the trial? (b) Why is this a test of homogeneity rather than a test of independence?</p>
+<details><summary>Show answers</summary>
+<p>(a) A very small p-value would suggest the arms were not comparable at baseline, which for a properly randomized trial would be surprising and would call for checking how participants were assigned. (b) The sizes of the two arms were fixed by the design (two groups were created), and the question is whether one variable has the same distribution in each; in a test of independence a single sample is classified on two variables. The calculation is identical.</p></details></details>
+<p><strong>R check.</strong></p>
+<pre class="rcode"><code>tab <- matrix(c(607, 1917, 568, 1963), nrow = 2, byrow = TRUE,
+              dimnames = list(Arm = c("Testosterone", "Placebo"), Status = c("Prediabetes", "Diabetes")))
+chisq.test(tab, correct = FALSE)</code></pre>` }
+];
+
 </script>
 
 </body>
